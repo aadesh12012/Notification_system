@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "user.registered",
+  "type": "object",
+  "required": ["event_id", "event_type", "timestamp", "data"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_type": { "const": "user.registered" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "data": {
+      "type": "object",
+      "required": ["user_id", "name", "email", "phone_number"],
+      "properties": {
+        "user_id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone_number": { "type": "string" }
+      }
+    }
+  }
+}

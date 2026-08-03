@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "agent.assigned",
+  "type": "object",
+  "required": ["event_id", "event_type", "timestamp", "data"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_type": { "const": "agent.assigned" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "data": {
+      "type": "object",
+      "required": ["order_id", "user_id", "agent_id", "agent_name", "agent_phone"],
+      "properties": {
+        "order_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "agent_id": { "type": "string" },
+        "agent_name": { "type": "string" },
+        "agent_phone": { "type": "string" },
+        "vehicle_number": { "type": "string" }
+      }
+    }
+  }
+}
